@@ -1,0 +1,7 @@
+$kind: collection
+variables:
+  base_url: ""
+  student_token: ""
+  admin_token: ""
+  faculty_token: ""
+  announcement_id: ""

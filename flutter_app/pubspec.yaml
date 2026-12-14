@@ -1,0 +1,49 @@
+name: flutter_app
+description: "CampusConnect - Module 15 Student Management System"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  # API and Authentication
+  dio: ^5.4.0
+  shared_preferences: ^2.2.0
+  flutter_secure_storage: ^9.0.0
+
+  # State Management
+  riverpod: ^2.5.1
+  flutter_riverpod: ^2.5.1
+
+  # Navigation
+  go_router: ^13.2.0
+
+  # Offline Database
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Utilities
+  intl: ^0.20.3
+  shimmer: ^3.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+  # Code Generation
+  build_runner: ^2.4.9
+  hive_generator: ^2.0.1
+
+flutter:
+  uses-material-design: true

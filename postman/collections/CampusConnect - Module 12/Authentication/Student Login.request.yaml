@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"student@university.edu\",\r
+
+    \    \"password\": \"password123\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Student login successful\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      \    pm.expect(pm.response.json().data.user.role).to.eql(\"student\");\r
+
+      });\r
+
+      \r
+
+      if (pm.response.code === 200) {\r
+
+      \    pm.collectionVariables.set(\r
+
+      \        \"student_token\",\r
+
+      \        pm.response.json().data.token\r
+
+      \    );\r
+
+      }"
+    language: text/javascript
+order: 1000
