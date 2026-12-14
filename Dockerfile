@@ -1,6 +1,8 @@
 FROM debian:bookworm-slim AS flutter
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update -o Acquire::Retries=5 && apt-get install -y --no-install-recommends -o Dpkg::Use-Pty=0 \
         ca-certificates curl git unzip xz-utils libglu1-mesa \
     && git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git /opt/flutter \
     && /opt/flutter/bin/flutter config --enable-web \
@@ -18,8 +20,9 @@ RUN flutter build web --release --dart-define="API_BASE_URL=/api"
 FROM php:8.3-apache
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update -o Acquire::Retries=5 && apt-get install -y --no-install-recommends -o Dpkg::Use-Pty=0 \
         libicu-dev libpq-dev libsqlite3-dev libzip-dev unzip \
     && docker-php-ext-install -j"$(nproc)" bcmath intl mbstring pdo_pgsql pdo_sqlite zip \
     && a2enmod rewrite headers \
