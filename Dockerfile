@@ -24,7 +24,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update -o Acquire::Retries=5 -o Acquire::Check-Valid-Until=false && apt-get install -y --no-install-recommends -o Dpkg::Use-Pty=0 \
         libicu-dev libpq-dev libzip-dev unzip \
-    && docker-php-ext-install -j"$(nproc)" bcmath intl mbstring pdo_pgsql zip \
+    && docker-php-ext-install -j"$(nproc)" bcmath intl pdo_pgsql zip \
     && a2enmod rewrite headers \
     && sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
     && sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
