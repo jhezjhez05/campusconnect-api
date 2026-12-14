@@ -6,7 +6,6 @@ RUN apt-get update -o Acquire::Retries=5 && apt-get install -y --no-install-reco
         ca-certificates curl git unzip xz-utils libglu1-mesa \
     && git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git /opt/flutter \
     && /opt/flutter/bin/flutter config --enable-web \
-    && /opt/flutter/bin/flutter precache --web \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 ENV PATH="/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:${PATH}"
