@@ -22,9 +22,9 @@ FROM php:8.3-apache
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update -o Acquire::Retries=5 && apt-get install -y --no-install-recommends -o Dpkg::Use-Pty=0 \
-        libicu-dev libpq-dev libsqlite3-dev libzip-dev unzip \
-    && docker-php-ext-install -j"$(nproc)" bcmath intl mbstring pdo_pgsql pdo_sqlite zip \
+RUN apt-get update -o Acquire::Retries=5 -o Acquire::Check-Valid-Until=false && apt-get install -y --no-install-recommends -o Dpkg::Use-Pty=0 \
+        libicu-dev libpq-dev libzip-dev unzip \
+    && docker-php-ext-install -j"$(nproc)" bcmath intl mbstring pdo_pgsql zip \
     && a2enmod rewrite headers \
     && sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
     && sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
