@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{base_url}}/announcements?category=Academic"
+method: GET
+headers:
+  Accept: application/json
+  Content-Type: application/json
+queryParams:
+  category: Academic
+auth:
+  type: bearer
+  credentials:
+    token: "{{student_token}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Only Academic announcements\", () => {\r
+
+      \    pm.response.json().data.forEach(item => {\r
+
+      \        pm.expect(item.category).to.eql(\"Academic\");\r
+
+      \    });\r
+
+      });"
+    language: text/javascript
+order: 2000

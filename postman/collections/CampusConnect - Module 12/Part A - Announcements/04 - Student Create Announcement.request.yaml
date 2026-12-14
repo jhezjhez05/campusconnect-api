@@ -1,0 +1,42 @@
+$kind: http-request
+url: "{{base_url}}/announcements"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Module 12 Test Announcement\",\r
+
+    \    \"body\": \"Created during activity.\",\r
+
+    \    \"category\": \"Academic\",\r
+
+    \    \"priority\": \"medium\",\r
+
+    \    \"is_pinned\": false\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{student_token}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Student cannot create announcements\", () => {\r
+
+      \    pm.response.to.have.status(403);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Access denied\", () => {\r
+
+      \    pm.expect(pm.response.json().success).to.eql(false);\r
+
+      });"
+    language: text/javascript
+order: 4000

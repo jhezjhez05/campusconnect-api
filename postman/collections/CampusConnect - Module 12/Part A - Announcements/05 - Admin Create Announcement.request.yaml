@@ -1,0 +1,68 @@
+$kind: http-request
+url: "{{base_url}}/announcements"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Module 12 Test Announcement\",\r
+
+    \    \"body\": \"Created during activity.\",\r
+
+    \    \"category\": \"Academic\",\r
+
+    \    \"priority\": \"medium\",\r
+
+    \    \"is_pinned\": false\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test('Status is 201', () => {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });\r
+
+      \r
+
+      pm.test('Response has correct structure', () => {\r
+
+      \    const json = pm.response.json();\r
+
+      \    pm.expect(json.success).to.be.true;\r
+
+      \    pm.expect(json.data).to.have.property('id');\r
+
+      \    pm.expect(json.data).to.have.property('title');\r
+
+      });\r
+
+      \r
+
+      pm.test('Password not in response', () => {\r
+
+      \    pm.expect(pm.response.text()).to.not.include('password');\r
+
+      });\r
+
+      \r
+
+      pm.test('Save ID for chain', () => {\r
+
+      \    const id = pm.response.json().data.id;\r
+
+      \    pm.collectionVariables.set('announcement_id', id);\r
+
+      \    console.log('Saved announcement_id:', id);\r
+
+      });"
+    language: text/javascript
+order: 5000

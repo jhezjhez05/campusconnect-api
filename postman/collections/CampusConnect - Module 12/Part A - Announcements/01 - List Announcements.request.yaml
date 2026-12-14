@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{base_url}}/announcements"
+method: GET
+headers:
+  Accept: application/json
+  Content-Type: application/json
+auth:
+  type: bearer
+  credentials:
+    token: "{{student_token}}"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is 200\", () => {\r
+
+      \    pm.response.to.have.status(200);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Five announcements returned\", () => {\r
+
+      \    pm.expect(pm.response.json().data).to.have.lengthOf(5);\r
+
+      });\r
+
+      \r
+
+      pm.test(\"Response has user object\", () => {\r
+
+      \    pm.response.json().data.forEach(item => {\r
+
+      \        pm.expect(item).to.have.property(\"user\");\r
+
+      \    });\r
+
+      });"
+    language: text/javascript
+order: 1000
