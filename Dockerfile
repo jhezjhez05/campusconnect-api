@@ -9,6 +9,7 @@ RUN apt-get update -o Acquire::Retries=5 && apt-get install -y --no-install-reco
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 ENV PATH="/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:${PATH}"
+ENV TAR_OPTIONS="--no-same-owner"
 
 WORKDIR /app/flutter_app
 COPY flutter_app/pubspec.yaml flutter_app/pubspec.lock* ./
