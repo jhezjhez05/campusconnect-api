@@ -1,6 +1,6 @@
 # CampusConnect Cloud Deployment
 
-This guide deploys the existing Laravel API to Render, the existing Flutter Web client to Vercel, and uses Supabase PostgreSQL Session Pooler. Laravel Sanctum remains the application's authentication system. Do not put database credentials, `APP_KEY`, Supabase service-role keys, or passwords in Flutter/Vercel variables.
+This guide deploys the existing Laravel API and Flutter Web client together to one Render Web Service and uses Supabase PostgreSQL Session Pooler. Laravel Sanctum remains the application's authentication system. Do not put database credentials, `APP_KEY`, Supabase service-role keys, or passwords in Flutter/Vercel variables.
 
 ## Before Deployment
 
@@ -67,7 +67,9 @@ The importer does not automatically transfer uploaded files or storage assets; b
 3. Review with `git status --short` and `git diff --cached --name-only` before every push. Never stage `.env` or database backups.
 4. If any secret was previously pushed, rotate it at its provider; deleting the file from a later commit does not erase it from Git history.
 
-## 5. Vercel Flutter Web
+## 5. Alternative Vercel Flutter Web Deployment
+
+Render-only deployment is the primary setup. Vercel can remain optional and is not required for this application to work online.
 
 1. Import the same GitHub repository into Vercel. Set the project root to the repository root; `vercel.json` selects the Flutter build script and routes browser paths to `index.html` for GoRouter deep links.
 2. In Vercel Project Settings > Environment Variables, set:

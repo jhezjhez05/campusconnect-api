@@ -1,3 +1,11 @@
+FROM ghcr.io/cirruslabs/flutter:stable AS flutter
+
+WORKDIR /app/flutter_app
+COPY flutter_app/pubspec.yaml flutter_app/pubspec.lock* ./
+RUN flutter pub get
+COPY flutter_app .
+RUN flutter build web --release --dart-define="API_BASE_URL=/api"
+
 FROM php:8.3-apache
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
@@ -17,6 +25,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 
 COPY . .
+COPY --from=flutter /app/flutter_app/build/web ./public
 
 RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
 

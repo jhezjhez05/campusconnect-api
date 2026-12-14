@@ -33,7 +33,7 @@ services:
       - key: DB_SCHEMA
         value: public
       - key: CORS_ALLOWED_ORIGINS
-        sync: false
+        value: "https://campusconnect-api.onrender.com"
       - key: SESSION_DRIVER
         value: database
       - key: CACHE_STORE
